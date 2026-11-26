@@ -106,6 +106,7 @@ if __name__ == "__main__":
     # wykresy
     for name, accuracies in results.items():
         plt.plot(range(1, len(accuracies) + 1), [100 * a for a in accuracies], marker="o", label=name)
+    plt.xticks(range(1, len(accuracies) + 1))
     plt.xlabel("epoch")
     plt.ylabel("test accuracy [%]")
     plt.title("MNIST - dense network with 3 layers")

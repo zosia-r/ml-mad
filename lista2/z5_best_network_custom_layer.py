@@ -38,9 +38,9 @@ class BestNetworkWithCustomLayer(nn.Module):
 def run_experiment(K, epochs=5, learning_rate=0.1):
     torch.manual_seed(0)
     model = BestNetworkWithCustomLayer(K)
-    n_block = sum(p.numel() for p in model.stack[0].parameters())
+    n_custom = sum(p.numel() for p in model.stack[0].parameters())
     print(f"\n=== K = {K}: piece = {784 // K} pixels = {784 / K / 28:.2f} rows, "
-          f"first layer size = {model.hidden1}, CustomLayer parameters = {n_block} ===")
+          f"first layer size = {model.hidden1}, CustomLayer parameters = {n_custom} ===")
 
     loss_fn = nn.CrossEntropyLoss()
     optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
